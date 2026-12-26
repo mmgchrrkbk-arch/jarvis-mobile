@@ -93,6 +93,7 @@
 
     <input id="command" placeholder="Wpisz polecenie...">
     <button onclick="respond()">WYŚLIJ</button>
+<button onclick="speak()">ODTWÓRZ GŁOS</button>
 
     <div id="answer">
       Witaj. Jestem gotowy do pracy.
@@ -120,5 +121,22 @@
       }
     }
   </script>
+  function speak() {
+  const text = document.getElementById("answer").textContent;
+
+  if (!("speechSynthesis" in window)) {
+    alert("Syntezator mowy nie jest dostępny.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "pl-PL";
+  speech.rate = 0.9;
+  speech.pitch = 0.85;
+
+  window.speechSynthesis.speak(speech);
+}
 </body>
 </html>
