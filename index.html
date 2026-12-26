@@ -107,7 +107,20 @@
 
       const answer = document.getElementById("answer");
 
-      if (!command.trim()) {
+      if (!command.trim()) {if (command.includes("godzina") || command.includes("która godzina")) {
+  answer.textContent = "Aktualna godzina to " +
+    new Date().toLocaleTimeString("pl-PL");
+
+} else if (command.includes("data") || command.includes("który dziś dzień")) {
+  answer.textContent = "Dzisiaj jest " +
+    new Date().toLocaleDateString("pl-PL", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+} else
         answer.textContent = "Proszę podać polecenie.";
       } else if (command.includes("cześć") ||
                  command.includes("witaj")) {
@@ -130,8 +143,7 @@
   window.speechSynthesis.cancel();
 
   const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "pl-PL";
-      const voices = window.speechSynthesis.getVoices();
+  speech.lang = "pl-PL";const voices = window.speechSynthesis.getVoices();
 
 const maleVoice = voices.find(voice =>
 
