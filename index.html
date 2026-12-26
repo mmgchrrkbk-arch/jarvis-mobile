@@ -120,8 +120,7 @@
         answer.textContent = "Polecenie odebrane. Czekam na rozwój moich możliwości.";
       }
     }
-  </script>
-  function speak() {
+    function speak() {
   const text = document.getElementById("answer").textContent;
 
   if (!("speechSynthesis" in window)) {
@@ -138,5 +137,6 @@
 
   window.speechSynthesis.speak(speech);
 }
+  </script> 
 </body>
 </html>
