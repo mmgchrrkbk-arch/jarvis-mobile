@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b16">
+  <title>J.A.R.V.I.S. 1.0</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle, #102746, #050914 65%);
+      color: #bceaff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .app { width: 100%; max-width: 430px; }
+
+    h1 {
+      letter-spacing: 7px;
+      font-size: 25px;
+      text-shadow: 0 0 15px #00bfff;
+    }
+
+    .core {
+      width: 210px;
+      height: 210px;
+      margin: 55px auto;
+      border: 3px solid #35caff;
+      border-radius: 50%;
+      box-shadow: 0 0 25px #008cff,
+                  inset 0 0 30px #008cff;
+      display: grid;
+      place-items: center;
+      animation: pulse 2s infinite alternate;
+    }
+
+    .core span {
+      font-size: 48px;
+      color: #fff;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); opacity: .7; }
+      to { transform: scale(1.07); opacity: 1; }
+    }
+
+    #status { color: #65cfff; margin-bottom: 25px; }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #168ac0;
+      background: #101d30;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 14px 25px;
+      border: 1px solid #35caff;
+      border-radius: 12px;
+      background: #07365a;
+      color: white;
+      font-size: 16px;
+    }
+
+    #answer {
+      margin-top: 25px;
+      line-height: 1.6;
+      min-height: 45px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>J.A.R.V.I.S.</h1>
+    <p>PERSONAL AI SYSTEM · VERSION 1.0</p>
+
+    <div class="core"><span>J</span></div>
+
+    <p id="status">SYSTEM ONLINE</p>
+
+    <input id="command" placeholder="Wpisz polecenie...">
+    <button onclick="respond()">WYŚLIJ</button>
+
+    <div id="answer">
+      Witaj. Jestem gotowy do pracy.
+    </div>
+  </main>
+
+  <script>
+    function respond() {
+      const command = document
+        .getElementById("command").value.toLowerCase();
+
+      const answer = document.getElementById("answer");
+
+      if (!command.trim()) {
+        answer.textContent = "Proszę podać polecenie.";
+      } else if (command.includes("cześć") ||
+                 command.includes("witaj")) {
+        answer.textContent = "Witaj. Miło Cię słyszeć.";
+      } else if (command.includes("jak się masz")) {
+        answer.textContent = "Wszystkie systemy działają poprawnie.";
+      } else if (command.includes("kim jesteś")) {
+        answer.textContent = "Jestem JARVIS. Twój osobisty asystent.";
+      } else {
+        answer.textContent = "Polecenie odebrane. Czekam na rozwój moich możliwości.";
+      }
+    }
+  </script>
+</body>
+</html>
