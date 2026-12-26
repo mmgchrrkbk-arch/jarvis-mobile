@@ -131,6 +131,21 @@
 
   const speech = new SpeechSynthesisUtterance(text);
   speech.lang = "pl-PL";
+      const voices = window.speechSynthesis.getVoices();
+
+const maleVoice = voices.find(voice =>
+
+  voice.lang === "pl-PL" &&
+
+  /male|męski|masculine/i.test(voice.name)
+
+);
+
+if (maleVoice) {
+
+  speech.voice = maleVoice;
+
+}
   speech.rate = 0.9;
   speech.pitch = 0.85;
 
